@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Faye Investigation 💜</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(140deg,#160d29,#382052,#73509a);
+  background-size: 250% 250%;
+  animation: bg 10s infinite alternate;
+  font-family: Georgia,serif;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+@keyframes bg {
+  to { background-position: 100% 100%; }
+}
+
+.card {
+  width: 100%;
+  max-width: 470px;
+  padding: 30px 23px;
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 55px #0005;
+  backdrop-filter: blur(15px);
+  position: relative;
+  z-index: 2;
+}
+
+.screen { display:none; }
+.screen.active {
+  display:block;
+  animation: fade .7s ease;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+h1 { color:#edceff; font-size:29px; }
+h2 { color:#e9caff; }
+
+p { line-height:1.8; color:#eee1ff; }
+
+.top {
+  font-size:12px;
+  letter-spacing:3px;
+  color:#d6b7ff;
+}
+
+.icon { font-size:65px; margin:15px; }
+
+button {
+  display:block;
+  width:100%;
+  margin-top:13px;
+  padding:15px;
+  border:1px solid #e4caff;
+  border-radius:15px;
+  background:#dfc0ff;
+  color:#321e48;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover {
+  transform:scale(1.035);
+  background:white;
+}
+
+.option {
+  background:#ffffff13;
+  color:white;
+  border:1px solid #ffffff40;
+  text-align:left;
+}
+
+.option:hover {
+  background:#a77bc7;
+  color:white;
+}
+
+.progress {
+  height:6px;
+  background:#ffffff25;
+  border-radius:10px;
+  margin:20px 0;
+  overflow:hidden;
+}
+
+#bar {
+  height:100%;
+  width:0%;
+  background:#e4c3ff;
+  transition:.4s;
+}
+
+#result { font-size:19px; color:#f2d5ff; }
+
+#secret {
+  display:none;
+  line-height:1.9;
+  animation:fade 1.3s ease;
+}
+
+.small {
+  color:#cbb5df;
+  font-size:12px;
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  z-index:5;
+  pointer-events:none;
+  animation:float 6s linear forwards;
+}
+
+@keyframes float {
+  to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+
+  <div class="top">CONFIDENTIAL • CASE 001</div>
+  <div class="icon">🕵️‍♀️</div>
+
+  <h1>THE FAYE TEST</h1>
+
+  <p>
+    Welcome, Faye.
+    You have been selected for a very important
+    investigation.
+  </p>
+
+  <p>
+    We have received some suspicious reports
+    about you. Before we proceed, we need you
+    to answer a few questions.
+  </p>
+
+  <p><b>Don't worry. This is completely serious.</b></p>
+
+  <button onclick="startQuiz()">START INVESTIGATION 🔎</button>
+
+  <p class="small">Estimated completion: 1 minute</p>
+</section>
+
+
+<!-- QUIZ -->
+<section class="screen" id="quiz">
+
+  <div class="top">FAYE INVESTIGATION DEPARTMENT</div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <p id="questionNumber"></p>
+  <h2 id="question"></h2>
+
+  <div id="answers"></div>
+
+  <p class="small">Please answer honestly. We're watching. 👀</p>
+</section>
+
+
+<!-- LOADING -->
+<section class="screen" id="loading">
+
+  <div class="icon">📂</div>
+  <h1>Analyzing Faye...</h1>
+
+  <p id="loadingText">Collecting important evidence...</p>
+
+  <div class="progress">
+    <div id="loadBar"></div>
+  </div>
+
+  <h2 id="percent">0%</h2>
+</section>
+
+
+<!-- RESULT -->
+<section class="screen" id="resultScreen">
+
+  <div class="icon">🚨</div>
+
+  <div class="top">INVESTIGATION COMPLETED</div>
+
+  <h1>WE FOUND SOMETHING.</h1>
+
+  <p>After carefully examining all your answers...</p>
+
+  <h2 id="result">FAYE IS GUILTY.</h2>
+
+  <p>
+    Guilty of stealing someone's heart.
+    And unfortunately, the victim has no
+    intention of pressing charges. 😭
+  </p>
+
+  <button onclick="reveal()">WAIT... WHAT?! 👀</button>
+</section>
+
+
+<!-- FINAL REVEAL -->
+<section class="screen" id="finalScreen">
+
+  <div class="icon">💌</div>
+
+  <div class="top">THE REAL REASON FOR THIS TEST</div>
+
+  <h1>HAHAHAHA, GOT YOU FAYE! 😭💜</h1>
+
+  <p>
+    You really thought this was an actual test?
+    Well, technically it was.
+  </p>
+
+  <p>
+    It was a test to see how long it would take
+    before you realized that this whole thing
+    was made especially for you.
+  </p>
+
+  <button onclick="showSecret()">OPEN YOUR ACTUAL RESULT 💗</button>
+
+  <div id="secret">
+
+    <hr style="border-color:#ffffff35">
+
+    <h2>YOUR OFFICIAL RESULT:</h2>
+
+    <div style="font-size:55px">💜🥹🧸</div>
+
+    <h1>100% MY FAVORITE HUMAN</h1>
+
+    <p>
+      Dear Faye,
+    </p>
+
+    <p>
+      If there's one thing I want you to know,
+      it's that you are genuinely one of the
+      sweetest and most special people in my life.
+      I don't always know how to explain how much
+      you mean to me, but I hope the little things
+      I do remind you that you're appreciated.
+    </p>
+
+    <p>
+      I made this silly little quiz just to make
+      you smile, because honestly, making you
+      happy is something I really love doing.
+      You deserve random surprises, endless
+      laughter, warm hugs, and all the beautiful
+      things this world can offer.
+    </p>
+
+    <p>
+      So congratulations, Faye.
+      You have officially passed the most
+      important test.
+    </p>
+
+    <h2>THE TEST OF BEING LOVED. ♡</h2>
+
+    <p>
+      And guess what?
+      You're not getting rid of me that easily.
+      HAHAHAHA. 😭
+    </p>
+
+    <h1>I LOVE YOU, FAYE! 💜</h1>
+
+    <div style="font-size:40px">🌷✨💗</div>
+
+    <p class="small">
+      Case closed. Victim happily in love.
+    </p>
+
+  </div>
+
+</section>
+
+</div>
+
+<script>
+
+const questions = [
+{
+q:"1. What do you usually do when someone says your name?",
+a:["Look around immediately 👀",
+   "Pretend I didn't hear it 😭",
+   "Smile a little 🤭",
+   "Ask WHAT?? 😂"]
+},
+{
+q:"2. How suspicious are you?",
+a:["Not suspicious at all 😇",
+   "A little bit 🤨",
+   "Extremely curious 👀",
+   "I need to know EVERYTHING."]
+},
+{
+q:"3. Someone sends you a random sweet message. What happens?",
+a:["I smile at my phone 🥹",
+   "I act normal (I don't)",
+   "I reread it 20 times",
+   "Screenshot immediately 📸"]
+},
+{
+q:"4. Pick your current status.",
+a:["An innocent angel 😇",
+   "A professional overthinker",
+   "A certified cutie 🎀",
+   "A walking mystery"]
+},
+{
+q:"5. What would you do if you received a surprise?",
+a:["Scream internally",
+   "Cry happy tears 🥹",
+   "Get super excited",
+   "Ask who planned this 👀"]
+},
+{
+q:"6. How good are you at stealing attention?",
+a:["I don't even try 😇",
+   "It's a natural talent",
+   "Ask my favorite person",
+   "I plead the fifth."]
+},
+{
+q:"7. One last question, Faye. Are you ready for your result?",
+a:["YESSS!!",
+   "I'm nervous 😭",
+   "JUST SHOW ME",
+   "I TRUST YOU 💜"]
+}
+];
+
+let current = 0;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function startQuiz() {
+  current = 0;
+  showScreen("quiz");
+  displayQuestion();
+}
+
+function displayQuestion() {
+  const q = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + (current + 1) + " OF " + questions.length;
+
+  document.getElementById("question").textContent = q.q;
+
+  document.getElementById("bar").style.width =
+    ((current / questions.length) * 100) + "%";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach(answer => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = answer;
+
+    button.onclick = () => {
+      current++;
+
+      if (current < questions.length) {
+        displayQuestion();
+      } else {
+        startLoading();
+      }
+    };
+
+    answers.appendChild(button);
+  });
+}
+
+function startLoading() {
+  showScreen("loading");
+
+  let percent = 0;
+
+  const messages = [
+    "Collecting important evidence...",
+    "Checking suspicious cuteness...",
+    "Analyzing heart-stealing activities...",
+    "Consulting the love department...",
+    "FINAL VERDICT IS READY..."
+  ];
+
+  let messageIndex = 0;
+
+  const interval = setInterval(() => {
+    percent += 5;
+
+    document.getElementById("percent").textContent =
+      percent + "%";
+
+    document.getElementById("loadBar").style.width =
+      percent + "%";
+
+    if (percent % 20 === 0 && messageIndex < messages.length) {
+      document.getElementById("loadingText").textContent =
+        messages[messageIndex++];
+    }
+
+    if (percent >= 100) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        showScreen("resultScreen");
+        hearts(12);
+      }, 600);
+    }
+  }, 100);
+}
+
+function reveal() {
+  showScreen("finalScreen");
+  hearts(35);
+}
+
+function showSecret() {
+  document.getElementById("secret").style.display = "block";
+  hearts(60);
+}
+
+function hearts(amount) {
+  const symbols = ["💜","💗","♡","✨","🌷"];
+
+  for (let i = 0; i < amount; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 22) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, i * 70);
+  }
+}
+
+</script>
+
+</body>
+</html>
